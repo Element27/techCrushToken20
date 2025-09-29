@@ -10,20 +10,24 @@ import {ERC20} from "../lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.s
 // }
 
 contract TCT21 is ERC20 {
-    string public token_name;
-    string public token_symbol;
-    uint8 public token_decimal;
-    uint256 public token_amount_to_mint;
+    string public tokenName;
+    string public tokenSymbol;
+    uint8 public tokenDecimal;
+    uint256 public tokenAmountToMint;
 
     constructor(
         string memory __name,
         string memory __symbol
     ) ERC20(__name, __symbol) {
-        token_name = __name;
-        token_symbol = __symbol;
-        token_decimal = 18;
-        token_amount_to_mint = 50 ether;
+        tokenName = __name;
+        tokenSymbol = __symbol;
+        tokenDecimal = 18;
+        tokenAmountToMint = 50 ether;
 
-        _mint(msg.sender, token_amount_to_mint);
+        _mint(msg.sender, tokenAmountToMint);
+    }
+
+    function getTotalSupply() public view returns (uint256) {
+        return totalSupply();
     }
 }
